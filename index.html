@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Journey to Your Success</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --pink-dark: #ad1457;
+            --paper: #ffffff;
+            --page-width: 350px;
+            --page-height: 500px;
+        }
+
+        body {
+            margin: 0; display: flex; justify-content: center; align-items: center;
+            height: 100vh; background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif; perspective: 2000px; overflow: hidden;
+        }
+
+        /* TEKS KEJUTAN AKHIR */
+        #final-congrats {
+            position: fixed;
+            left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem; 
+            color: var(--pink-dark);
+            text-align: center;
+            line-height: 1.1; 
+            pointer-events: none;
+            display: none;
+        }
+
+        #start-button {
+            position: fixed; z-index: 1000;
+            padding: 20px 50px; font-size: 1.8rem;
+            background: var(--pink-dark); color: white;
+            border: none; border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            cursor: pointer; box-shadow: 0 10px 40px rgba(173, 20, 87, 0.4);
+        }
+
+        .book {
+            position: relative; width: var(--page-width); height: var(--page-height);
+            transform-style: preserve-3d; 
+            transform: translateX(50%);
+            display: none;
+            transition: all 2.5s ease-in-out;
+        }
+
+        .page {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            transform-origin: left; transform-style: preserve-3d;
+            transition: transform 3s cubic-bezier(0.645, 0.045, 0.355, 1), z-index 0.1s;
+        }
+
+        .front, .back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 35px; box-sizing: border-box; border: 1px solid #eee;
+            box-shadow: inset 3px 0 20px rgba(0,0,0,0.05);
+        }
+
+        .back { background: var(--paper); transform: rotateY(180deg); border-radius: 15px 0 0 15px; }
+        .front { background: var(--paper); border-radius: 0 15px 15px 0; }
+        .back img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+
+        h2 { font-family: 'Playfair Display', serif; color: var(--pink-dark); margin-bottom: 12px; font-size: 1.3rem; text-align: center; }
+        p { font-size: 0.85rem; line-height: 1.7; color: #444; text-align: center; }
+        .handwritten { font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: #d81b60; margin-top: 15px; }
+
+        #p1 .front { background: linear-gradient(135deg, #ad1457, #f06292); color: white; border: none; }
+        .flipped { transform: rotateY(-180deg); }
+
+        .letter { display: inline-block; opacity: 0; transform: translateY(15px); animation: glowIn 0.8s forwards; }
+        @keyframes glowIn { to { opacity: 1; transform: translateY(0); text-shadow: 0 0 15px rgba(173, 20, 87, 0.3); } }
+
+        .heart { position: fixed; top: -10vh; color: #ff85a1; animation: fall linear forwards; z-index: 1; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        @media screen and (max-width: 600px) {
+            #final-congrats { font-size: 2.8rem; }
+            .book { transform: scale(0.75) translateX(50%); }
+        }
+
+        /* Susunan awal z-index halaman */
+        #p1 { z-index: 10; } #p2 { z-index: 9; } #p3 { z-index: 8; } #p4 { z-index: 7; }
+        #p5 { z-index: 6; } #p6 { z-index: 5; } #p7 { z-index: 4; } #p8 { z-index: 3; }
+    </style>
+</head>
+<body>
+
+    <div id="final-congrats"></div>
+
+    <button id="start-button" onclick="initiate()">"Sentuh di Sini, Ada Sesuatu Untukmu ❤️"</button>
+
+    <audio id="bgMusic" loop>
+        <source src="sayap pelindung.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="book" id="myBook">
+        <div class="page" id="p1"><div class="front"><h1>Our Story...</h1><p>Merayakan Kehebatanmu</p></div><div class="back"><img src="foto1.jpg"></div></div>
+        
+        <div class="page" id="p2"><div class="front"><h2>Awal Mula Mimpi</h2><p>"Ingat saat judul ini masih berupa coretan abstrak di pikiranmu? Kamu memulainya dengan ragu, tapi kamu melangkah dengan berani."</p><div class="handwritten">Setiap mimpi layak diperjuangkan.</div></div><div class="back"><img src="foto2.jpg"></div></div>
+        
+        <div class="page" id="p3"><div class="front"><h2>Malam-Malam Panjang</h2><p>"Aku tahu lelahmu. Aku tahu jenuhmu saat menatap layar laptop berjam-jam. Tapi lihatlah, kegigihanmu tidak pernah mengkhianatimu."</p><div class="handwritten">Proud of your consistency.</div></div><div class="back"><img src="foto3.jpg"></div></div>
+        
+        <div class="page" id="p4"><div class="front"><h2>Menaklukkan Ragu</h2><p>"Ada hari-hari di mana kamu merasa ingin berhenti. Terima kasih karena telah memilih untuk terus berjalan meski langkahmu terasa berat."</p><div class="handwritten">You are a warrior.</div></div><div class="back"><img src="foto4.jpg"></div></div>
+        
+        <div class="page" id="p5"><div class="front"><h2>The Sempro Moment</h2><p>"Hari ini, kamu membuktikan bahwa kapasitasmu melampaui ketakutanmu. Presentasimu bukan hanya soal nilai, tapi soal jati dirimu yang brilian."</p><div class="handwritten">You shine so bright today!</div></div><div class="back"><img src="foto5.jpg"></div></div>
+        
+        <div class="page" id="p6"><div class="front"><h2>Tentang Proses</h2><p>"Jangan takut dengan revisi yang akan datang. Itu bukan penghalang, itu adalah cara semesta memolesmu agar jadi berlian yang lebih indah."</p><div class="handwritten">Trust the process, love.</div></div><div class="back"><img src="foto6.jpg"></div></div>
+        
+        <div class="page" id="p7"><div class="front"><h2>Dermaga Hatimu</h2><p>"Saat bab selanjutnya terasa lebih sulit, kembalilah padaku. Aku akan selalu menjadi tempatmu pulang dan mengisi tenaga kembali."</p><div class="handwritten">Always here for you.</div></div><div class="back"><img src="foto7.jpg"></div></div>
+
+        <div class="page" id="p8">
+            <div class="front" style="background: radial-gradient(circle, #ffffff, #fff0f3);">
+                <p>"Selamat, calon sarjanaku. Mari kita tulis bab demi bab kehidupan kita bersama-sama. I love you, now and forever."</p>
+                <div class="handwritten">With Love, Faqih ❤️</div>
+            </div>
+            <div class="back"><img src="foto8.jpg"></div>
+        </div>
+    </div>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        const book = document.getElementById('myBook');
+        let currentPage = 0;
+
+        function initiate() {
+            document.getElementById('start-button').style.display = 'none';
+            book.style.display = 'block';
+            document.getElementById('bgMusic').play();
+            autoFlip();
+        }
+
+        function autoFlip() {
+            if (currentPage < pages.length) {
+                const p = pages[currentPage];
+                p.classList.add('flipped');
+                
+                // Mengatur z-index agar halaman yang sudah terbuka tidak menutupi yang baru
+                setTimeout(() => {
+                    p.style.zIndex = currentPage; 
+                }, 1000); 
+
+                currentPage++;
+                
+                if(currentPage === pages.length) {
+                    setTimeout(() => {
+                        book.style.transform = "translateX(0%) scale(0.85)";
+                        document.getElementById('final-congrats').style.display = 'block';
+                        typeCongrats();
+                        startHearts();
+                    }, 2500);
+                } else {
+                    setTimeout(autoFlip, 15000); 
+                }
+            }
+        }
+
+        function typeCongrats() {
+            const container = document.getElementById('final-congrats');
+            container.innerHTML = ""; 
+            const word1 = "Congratulations";
+            const word2 = "Sayang";
+
+            word1.split('').forEach((char, i) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.classList.add('letter');
+                span.style.animationDelay = `${i * 0.1}s`;
+                container.appendChild(span);
+            });
+
+            container.appendChild(document.createElement('br'));
+
+            word2.split('').forEach((char, i) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.classList.add('letter');
+                span.style.animationDelay = `${(word1.length + i) * 0.1}s`;
+                container.appendChild(span);
+            });
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        function startHearts() { setInterval(createHeart, 300); }
+    </script>
+</body>
+</html>
